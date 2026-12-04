@@ -12,9 +12,8 @@ alter table public.cards
   add column if not exists image_license text,
   add column if not exists image_attribution text;
 
-create unique index if not exists cards_wikipedia_source_unique
-  on public.cards(source_provider, source_language, source_page_id)
-  where source_provider is not null and source_language is not null and source_page_id is not null;
+create unique index if not exists cards_wikipedia_source_unique_full
+  on public.cards(source_provider, source_language, source_page_id);
 
 create index if not exists cards_category_active_idx
   on public.cards(category, is_active);
