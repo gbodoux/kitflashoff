@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
       const artist = clean(metadata.Artist?.value);
       const credit = clean(metadata.Credit?.value);
       const imageAttribution = [artist, credit].filter(Boolean).join(" · ");
-      const imageUrl = imageInfo?.thumburl || imageInfo?.url || page.thumbnail?.source || null;
+      const imageUrl = imageInfo && license ? (imageInfo.thumburl || imageInfo.url || null) : null;
       const description = clean(page.extract).slice(0, 1800);
       return {
         slug: `wiki-fr-${page.pageid}-${slugify(page.title)}`,
@@ -140,10 +140,11 @@ export async function POST(request: NextRequest) {
         source_language: "fr",
         source_revision_id: revision?.revid ?? null,
         source_revision_timestamp: revision?.timestamp ?? null,
-        source_license: "CC BY-SA (Wikipedia; see article history)",
-        attribution: `Contenu adapté depuis Wikipédia — « ${page.title} », auteurs consultables via l'historique de l'article.`,
+        source_license: "CC BY-SA 4.0",
+        attribution: `Extrait de Wikipédia — « ${page.title} ». Auteurs : historique de l’article (https://fr.wikipedia.org/w/index.php?curid=${page.pageid}&action=history). Licence CC BY-SA 4.0 : https://creativecommons.org/licenses/by-sa/4.0/`,
         image_source_url: imageInfo?.descriptionurl || null,
         image_license: license || null,
+        image_license_url: clean(metadata.LicenseUrl?.value) || null,
         image_attribution: imageAttribution || null,
       };
     });
