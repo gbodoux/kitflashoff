@@ -5,21 +5,39 @@
 .event-banner{display:flex;flex-direction:column;gap:7px;padding:22px 24px;margin:0 0 24px;border:1px solid #6b252d;border-radius:18px;background:radial-gradient(circle at 90% 20%,#8c202b66,transparent 35%),linear-gradient(110deg,#260e13,#111012 70%);box-shadow:0 14px 45px #0007}
 .event-banner strong{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em}.event-banner span:last-child{color:var(--muted);font-size:13px}.event-kicker{font:11px "DM Mono";letter-spacing:.18em;color:#ff7c84}
 .collection-meta{color:var(--muted);font-size:12px;margin:12px 0}
-.wheel-section{padding:24px;border:1px solid #452329;border-radius:20px;background:linear-gradient(145deg,#1d1316,#0d0c0e)}
-.wheel-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,.8fr);gap:30px;align-items:center;margin-top:22px}
-.wheel-wrap{position:relative;width:min(100%,390px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
-.wheel{width:88%;aspect-ratio:1;border-radius:50%;border:10px solid #2a171b;box-shadow:0 0 0 2px #a23a44,0 0 55px #a51f2b44,inset 0 0 0 3px #ffffff22;background:conic-gradient(#d52b35 0deg 45deg,#173b32 45deg 90deg,#d9ae50 90deg 135deg,#4a286c 135deg 180deg,#d52b35 180deg 225deg,#173b32 225deg 270deg,#d9ae50 270deg 315deg,#4a286c 315deg 360deg);transition:transform 3.2s cubic-bezier(.12,.75,.12,1);position:relative}
-.wheel-label{position:absolute;left:50%;top:50%;width:70px;text-align:center;color:#fff3cf;font:800 13px "DM Mono";text-shadow:0 2px 5px #000;white-space:nowrap;z-index:1}
-.wheel:before{content:"";position:absolute;inset:12%;border:1px solid #ffffff44;border-radius:50%;pointer-events:none}
-.wheel-center{position:absolute;inset:35%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6570,#8c1723 60%,#300d12);border:4px solid #f4c5c8;display:grid;place-content:center;text-align:center;color:#fff;font-size:12px;font-weight:800;line-height:1.15;box-shadow:0 4px 20px #0009;z-index:2}
-.wheel-center b{font-size:16px;letter-spacing:.15em}
-.wheel-pointer{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:4;color:#ff6b74;font-size:34px;text-shadow:0 3px 8px #000}
-.prize-list{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.prize-list li{display:flex;align-items:center;gap:8px;font-size:12px;color:#eee;min-width:0}
-.prize-list small{margin-left:auto;color:#ff9aa1;font:11px "DM Mono";white-space:nowrap}
-.prize-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px #f0444f66}
-.spin-button{width:100%;padding:14px;font-weight:800;letter-spacing:.04em}
-.spin-button:disabled{opacity:.6;cursor:wait}
-.wheel-result{margin-top:14px;padding:13px;border:1px solid #79313a;border-radius:12px;background:#2b1116;color:#ffd9dc;font-size:14px}
-.small-note{font-size:11px;margin-top:14px}
+.wheel-section{position:relative;overflow:hidden;padding:28px 22px 34px;border:1px solid #6c5735;border-radius:26px;background:radial-gradient(ellipse at 50% 35%,#263451 0,#0a1021 48%,#050813 100%);box-shadow:0 20px 70px #0009,inset 0 0 55px #b88a3220;text-align:center}
+.wheel-section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#d8c17c 1px,transparent 2px);background-size:61px 61px,97px 97px;background-position:0 0,28px 33px}
+.wheel-season,.wheel-side-title{position:relative;color:#e8d18c;font:800 11px "DM Mono";letter-spacing:.28em;text-transform:uppercase}
+.wheel-title{position:relative;margin:8px 0 4px!important;color:#fff4dc;font-size:clamp(30px,5vw,43px)!important;letter-spacing:-.04em!important}
+.wheel-subtitle{position:relative;max-width:620px;margin:0 auto;color:#d4d0d0;font-size:14px;line-height:1.55}
+.wheel-balance{position:relative;display:inline-flex;flex-direction:column;gap:4px;margin:18px auto 10px;padding:9px 22px;border:1px solid #9a7a48;border-radius:999px;background:#10172b;color:#e7d18f}
+.wheel-balance span,.wheel-countdown span{font:10px "DM Mono";letter-spacing:.18em;color:#c5b88d}
+.wheel-balance strong{font-size:15px}
+.wheel-countdown{position:relative;width:min(100%,360px);margin:7px auto 14px;padding:11px 18px;border:1px solid #9b7848;border-radius:17px;background:linear-gradient(110deg,#3b1825,#171528);box-shadow:0 8px 24px #0006;display:flex;flex-direction:column;gap:4px}
+.wheel-countdown strong{font-size:20px;letter-spacing:.06em;color:#ffe7a4}
+.wheel-layout{position:relative;display:grid;grid-template-columns:minmax(290px,1fr) minmax(240px,.72fr);gap:22px;align-items:center;margin:10px auto 0;max-width:900px}
+.wheel-wrap{position:relative;width:min(100%,450px);aspect-ratio:1;margin:auto;display:grid;place-items:center;filter:drop-shadow(0 18px 22px #0009)}
+.wheel-garland{position:absolute;inset:1.5%;border-radius:50%;border:5px dotted #e8c66c;box-shadow:0 0 0 5px #1a2c39,0 0 17px #e6c45b,0 0 32px #65d8a866;animation:garlandGlow 2.8s ease-in-out infinite alternate}
+.wheel{width:88%;aspect-ratio:1;border-radius:50%;border:9px solid #d6b66e;box-shadow:0 0 0 4px #47351e,0 0 0 7px #d6b66e66,0 0 45px #e6c45b66,inset 0 0 0 3px #fff8;background:conic-gradient(from 0deg,#bd3d4b 0deg 44.55deg,#26735f 44.55deg 89.1deg,#d2aa57 89.1deg 133.65deg,#60458c 133.65deg 178.2deg,#bd3d4b 178.2deg 222.75deg,#26735f 222.75deg 267.3deg,#d2aa57 267.3deg 311.85deg,#60458c 311.85deg 356.4deg,#fff1ad 356.4deg 360deg);transition:transform 3.2s cubic-bezier(.12,.75,.12,1);position:relative}
+.wheel-label{position:absolute;left:50%;top:50%;width:clamp(48px,12vw,76px);text-align:center;color:#fff4d6;font:900 clamp(10px,2.1vw,14px) "DM Mono";text-shadow:0 2px 5px #000;white-space:nowrap;z-index:1}
+.wheel-label small{display:block;font-size:7px;letter-spacing:.15em}
+.wheel-chromatic{position:absolute;left:50%;top:5%;transform:translateX(-50%);color:#fff4b0;font-size:18px;text-shadow:0 0 10px #fff}
+.wheel-center{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff0b0,#d2a84f 18%,#20345e 20%,#101a37 72%,#080d1e);border:5px solid #f1d78c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:10px;font-weight:800;line-height:1.1;box-shadow:0 0 0 3px #49351c,0 5px 25px #000b;z-index:2}
+.wheel-center>span{font-size:20px;color:#ffe59b;margin-bottom:3px}
+.wheel-center b{font-size:clamp(12px,2.8vw,19px);letter-spacing:.15em}
+.wheel-center small{margin-top:5px;padding:3px 8px;border-radius:99px;background:#f4e3b7;color:#6b2630;font:900 7px "DM Mono";letter-spacing:.2em}
+.wheel-pointer{position:absolute;top:2%;left:50%;transform:translateX(-50%);z-index:4;color:#fff0a6;font-size:34px;text-shadow:0 3px 8px #000,0 0 15px #f4d276}
+.wheel-side{padding:21px;border:1px solid #80673c;border-radius:20px;background:linear-gradient(155deg,#111a2bdf,#0a0e1cef);box-shadow:0 12px 35px #0008;text-align:left}
+.wheel-side-title{text-align:center;margin-bottom:15px}
+.prize-list{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.prize-list li{display:flex;align-items:center;gap:8px;font-size:12px;color:#f5eee1;min-width:0}
+.prize-list small{margin-left:auto;color:#e5cc8e;font:10px "DM Mono";white-space:nowrap}
+.prize-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 10px #f4d27688}
+.wheel-turns{margin:8px 0 10px;text-align:center;padding:11px;border:1px solid #98774a;border-radius:999px;background:#211723;color:#f7e6bd;font-weight:800}
+.spin-button{width:100%;padding:16px;font-weight:900;letter-spacing:.06em;border-radius:999px;background:linear-gradient(100deg,#9b343f,#71313b)!important;border:1px solid #d7ad71!important;box-shadow:0 8px 24px #0007;color:#fff3df!important}
+.spin-button:disabled{opacity:.55;cursor:not-allowed}
+.wheel-result{margin-top:14px;padding:13px;border:1px solid #b18b52;border-radius:12px;background:#211a2c;color:#ffe8b7;font-size:14px}
+.small-note{font-size:10px;margin-top:14px;text-align:center}
+@keyframes garlandGlow{from{filter:brightness(.85);transform:scale(.995)}to{filter:brightness(1.25);transform:scale(1.005)}}
+@media(max-width:700px){.wheel-section{padding:24px 12px}.wheel-layout{grid-template-columns:1fr;gap:14px}.wheel-wrap{max-width:380px}.wheel-side{padding:17px}.prize-list{grid-template-columns:1fr 1fr}.wheel-countdown{max-width:330px}}
 @media(max-width:700px){.wheel-layout{grid-template-columns:1fr}.wheel-wrap{max-width:330px}.wheel-section{padding:17px}.prize-list{grid-template-columns:1fr 1fr}}
