@@ -24,6 +24,16 @@ const CATEGORIES: Record<string, { title: string; category: string }> = {
   films: { title: "Catégorie:Film", category: "Cinéma" },
   mythology: { title: "Catégorie:Mythologie", category: "Mythologie" },
   geography: { title: "Catégorie:Géographie", category: "Géographie" },
+  armed_forces: { title: "Catégorie:Forces armées", category: "Armées et guerres" },
+  military_aircraft: { title: "Catégorie:Avion militaire", category: "Armées et guerres" },
+  wars: { title: "Catégorie:Guerre", category: "Armées et guerres" },
+  automobiles: { title: "Catégorie:Automobile", category: "Transports" },
+  aircraft: { title: "Catégorie:Avion", category: "Transports" },
+  motorcycles: { title: "Catégorie:Motocyclette", category: "Transports" },
+  helicopters: { title: "Catégorie:Hélicoptère", category: "Transports" },
+  trucks: { title: "Catégorie:Camion", category: "Transports" },
+  rail_transport: { title: "Catégorie:Transport ferroviaire", category: "Transports" },
+  ships: { title: "Catégorie:Navire", category: "Transports" },
 };
 
 const clean = (value: unknown) =>
