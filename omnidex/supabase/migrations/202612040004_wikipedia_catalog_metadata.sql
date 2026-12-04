@@ -10,6 +10,7 @@ alter table public.cards
   add column if not exists attribution text,
   add column if not exists image_source_url text,
   add column if not exists image_license text,
+  add column if not exists image_license_url text,
   add column if not exists image_attribution text;
 
 create unique index if not exists cards_wikipedia_source_unique_full
