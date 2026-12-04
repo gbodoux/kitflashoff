@@ -67,19 +67,22 @@ export async function POST(request: NextRequest) {
     const key = String(body.categoryKey || "");
     const selected = CATEGORIES[key];
     if (!selected) return NextResponse.json({ error: "Catégorie inconnue." }, { status: 400 });
+    const categoryTitle = typeof body.categoryTitle === "string" && body.categoryTitle.startsWith("Catégorie:") && body.categoryTitle.length <= 240 ? body.categoryTitle : selected.title;
     const continuation = typeof body.continue === "string" ? body.continue : "";
 
     const membersUrl = new URL("https://fr.wikipedia.org/w/api.php");
     membersUrl.search = new URLSearchParams({
-      action: "query", list: "categorymembers", cmtitle: selected.title,
-      cmtype: "page", cmprop: "ids|title", cmlimit: "50",
+      action: "query", list: "categorymembers", cmtitle: categoryTitle,
+      cmtype: "page|subcat", cmnamespace: "0|14", cmprop: "ids|title|type", cmlimit: "50",
       format: "json", formatversion: "2", origin: "*",
       ...(continuation ? { cmcontinue: continuation } : {}),
     }).toString();
     const membersData = await wiki(membersUrl);
-    const members = membersData?.query?.categorymembers ?? [];
+    const allMembers = membersData?.query?.categorymembers ?? [];
+    const members = allMembers.filter((item: any) => item.ns === 0);
+    const subcategories = allMembers.filter((item: any) => item.ns === 14).map((item: any) => item.title as string).filter((title: string) => !/(maintenance|wikipédia|article|ébauche|portail|projet|modèle|homonymie|page à|catégorie par)/i.test(title));
     if (!members.length) {
-      return NextResponse.json({ category: selected.category, scanned: 0, imported: 0, duplicates: 0, continue: membersData?.continue?.cmcontinue ?? null, done: !membersData?.continue?.cmcontinue });
+      return NextResponse.json({ category: selected.category, categoryTitle, scanned: 0, imported: 0, duplicates: 0, subcategories, continue: membersData?.continue?.cmcontinue ?? null, done: !membersData?.continue?.cmcontinue });
     }
 
     const pageIds = members.map((item: any) => item.pageid).join("|");
@@ -169,8 +172,8 @@ export async function POST(request: NextRequest) {
 
     const next = membersData?.continue?.cmcontinue ?? null;
     return NextResponse.json({
-      category: selected.category, scanned: members.length, processed: rows.length,
-      imported, duplicates: Math.max(0, rows.length - imported),
+      category: selected.category, categoryTitle, scanned: members.length, processed: rows.length,
+      imported, duplicates: Math.max(0, rows.length - imported), subcategories,
       continue: next, done: !next,
     });
   } catch (error: any) {
