@@ -99,7 +99,32 @@ export default function Home(){
  async function acceptTrade(id:string){if(!client)return;const {data,error}=await client.rpc("omnidex_trade_accept",{p_offer_id:id});setMessage(error?.message||("Échange validé : "+data.cards_transferred+" cartes transférées."));}
  async function cancelListing(id:string){if(!client)return;const {error}=await client.from("omnidex_market_listings").update({status:"cancelled"}).eq("id",id).eq("seller_id",user.id);setMessage(error?.message||"Annonce retirée.");setMarketRows(rows=>rows.filter((x:any)=>x.id!==id));}
 
- return <main className="shell"><header className="top"><div className="brand">OMNI<span>DEX</span></div><nav className="desktop-nav" aria-label="Navigation principale">{[["Accueil","⌂"],["Paquets","▣"],["Collection","▤"],["Albums","▧"],["Marché","♢"],["Échanges","⇄"],["Amis","♧"],["Messages","✉"],["Guildes","♜"],["Arène","⚔"],["Quêtes","⚑"],["Trophées","🏆"],["Roue","◉"],["Profil","◉"]].map(([label,icon])=><button key={label} className={"nav-link "+((tab===label||(label==="Paquets"&&tab==="Boutique"))?"active":"")} onClick={()=>setTab(label==="Paquets"?"Boutique":label)}><span>{icon}</span>{label}</button>)}{user&&["founder","admin","developer","moderator"].includes(role)&&<button className={"nav-link staff-link "+(tab==="Staff"?"active":"")} onClick={()=>setTab("Staff")}>⚙ Staff</button>}</nav><div className="row account-tools"><span className="coin-pill">◈ {omniCoins} Omni’niques</span>{user?<><span className="muted account-name">{profile?.username??user.email}</span><button className="btn" onClick={()=>client?.auth.signOut().then(()=>{setUser(null);setProfile(null)})}>Déconnexion</button></>:<span className="muted account-name">Aperçu de la plateforme</span>}</div></header>
+ return <main className="shell"><header className="top"><div className="brand">OMNI<span>DEX</span></div><div className="row account-tools"><span className="coin-pill">◈ {omniCoins} Omni’niques</span>{user?<><span className="muted account-name">{profile?.username??user.email}</span><button className="btn" onClick={()=>client?.auth.signOut().then(()=>{setUser(null);setProfile(null)})}>Déconnexion</button></>:<span className="muted account-name">Aperçu de la plateforme</span>}</div></header>
+ <aside className="omni-sidebar" aria-label="Menu principal">
+ <div className="sidebar-brand">OMNI<span>DEX</span><small>COLLECTION UNIVERSE</small></div>
+ <div className="sidebar-scroll">
+ <div className="sidebar-group"><small>JEU</small>
+ {[
+ ["Boutique","▣","Boutique"],["Accueil","⌂","Accueil"],["Paquets","▤","Boutique"],["Trophées","🏆","Trophées"],["Paliers Week","◈","Paliers Week"],["Collections","▧","Collection"],["Albums","▤","Albums"],["Marché","♢","Marché"],["WBC","✦","WBC"],["Roue de Noël","❄","Roue"],["Combat","⚔","Arène"],["Fusion","✧","Fusion"],["Season Pass","♜","Season Pass"],["Toutes les cartes","▦","Toutes les cartes"]
+ ].map(([label,icon,target],i)=><button key={label+i} className={"sidebar-link "+(tab===target?"active":"")} onClick={()=>setTab(target)}><span>{icon}</span>{label}</button>)}
+ </div>
+ <div className="sidebar-group"><small>COMMUNAUTÉ</small>
+ {[
+ ["Échanges","⇄","Échanges"],["Ami(e)s","♧","Amis"],["Messageries","✉","Messages"],["Guilde","♜","Guildes"],["Classement","♛","Classement"],["Récompenses","🎁","Quêtes"]
+ ].map(([label,icon,target])=><button key={label} className={"sidebar-link "+(tab===target?"active":"")} onClick={()=>setTab(target)}><span>{icon}</span>{label}</button>)}
+ </div>
+ <div className="sidebar-group"><small>COMPTE</small>
+ {[
+ ["Profil","◉","Profil"],["Mise à jour","⟳","Mise à jour"],["Parrainage","♧","Parrainage"],["Paramètres","⚙","Paramètres"]
+ ].map(([label,icon,target])=><button key={label} className={"sidebar-link "+(tab===target?"active":"")} onClick={()=>setTab(target)}><span>{icon}</span>{label}</button>)}
+ <a className="sidebar-link external" href="https://discord.com/" target="_blank" rel="noreferrer"><span>◉</span>Rejoignez Discord ↗</a>
+ <a className="sidebar-link external" href="https://x.com/" target="_blank" rel="noreferrer"><span>𝕏</span>Omni Wiki sur X ↗</a>
+ {user&&<button className="sidebar-link" onClick={()=>client?.auth.signOut().then(()=>{setUser(null);setProfile(null)})}><span>⇥</span>Se déconnecter</button>}
+ {user&&["founder","admin","developer","moderator"].includes(role)&&<button className={"sidebar-link "+(tab==="Staff"?"active":"")} onClick={()=>setTab("Staff")}><span>⚙</span>Staff</button>}
+ </div></div></aside>
+ <details className="mobile-menu"><summary>☰ Menu OMNIDEX</summary><div className="mobile-menu-list">{[
+ ["Boutique","Boutique"],["Accueil","Accueil"],["Paquets","Boutique"],["Trophées","Trophées"],["Paliers Week","Paliers Week"],["Collections","Collection"],["Albums","Albums"],["Marché","Marché"],["WBC","WBC"],["Roue de Noël","Roue"],["Combat","Arène"],["Fusion","Fusion"],["Season Pass","Season Pass"],["Toutes les cartes","Toutes les cartes"],["Échanges","Échanges"],["Ami(e)s","Amis"],["Messageries","Messages"],["Guilde","Guildes"],["Classement","Classement"],["Récompenses","Quêtes"],["Profil","Profil"],["Mise à jour","Mise à jour"],["Parrainage","Parrainage"],["Paramètres","Paramètres"]
+ ].map(([label,target],i)=><button key={label+i} onClick={()=>{setTab(target);document.querySelector(".mobile-menu")?.removeAttribute("open")}}>{label}</button>)}</div></details>
  <section className="hero" style={{display:tab==="Accueil"?"grid":"none"}}><div><div className="eyebrow">Une encyclopédie vivante · Édition rouge & noire</div><h1>Le monde entier.<br/><span style={{color:"var(--red)"}}>À collectionner.</span></h1><p>Chaque découverte devient une carte. Explore les espèces, les civilisations, les sciences, les lieux et les grands moments de notre monde.</p><div className="hero-shortcuts"><span>COLLECTIONNE</span><i>·</i><span>ÉCHANGE</span><i>·</i><span>DÉCOUVRE</span></div></div><div className="statbox"><div className="eyebrow">Ton encyclopédie</div><div className="statnum">∞</div><div className="muted">Des sujets à découvrir, des albums à compléter et des défis renouvelés chaque semaine.</div></div></section>
  {user&&["founder","admin","developer"].includes(role)&&<section className="panel section" style={{border:"1px solid rgba(220,38,38,.45)",background:"linear-gradient(120deg,rgba(120,12,20,.22),rgba(12,12,12,.92))"}}>
   <div className="row" style={{justifyContent:"space-between",alignItems:"center",flexWrap:"wrap"}}><div><div className="eyebrow">CATALOGUE EN DIRECT</div><h2 style={{margin:"6px 0"}}>Import Wikipédia en temps réel</h2></div><span className="tag" style={{color:"#86efac"}}>● ACTUALISATION 5 S</span></div>
