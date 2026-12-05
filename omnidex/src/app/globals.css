@@ -388,3 +388,5 @@
 .collection-block .album-tile:hover{border-color:#b74a55;transform:translateY(-2px)}
 .collection-block .catalog-more{padding-bottom:0}
 @media(max-width:680px){.collection-block{padding:13px}.collection-block>.section-heading{align-items:flex-start;flex-direction:column}.collection-block .catalog-filters{grid-template-columns:1fr}.collection-block .catalog-result-line{align-items:flex-start}}
+
+.booster-full-countdown{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;margin:10px 0;border:1px solid rgba(220,38,38,.38);border-radius:12px;background:linear-gradient(110deg,rgba(120,12,20,.2),rgba(15,15,18,.9));}.booster-full-countdown span{font-size:10px;letter-spacing:.14em;color:#aaa;font-weight:800}.booster-full-countdown strong{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:.08em;color:#fff}
