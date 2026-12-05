@@ -178,3 +178,19 @@
 .bottom-nav{display:none}
 @media(max-width:1050px){.top{flex-wrap:wrap}.desktop-nav{order:3;flex-basis:100%;max-width:100%}.account-tools{margin-left:auto}.album-grid,.market-grid,.trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.shell{padding:12px 12px 88px}.top{position:relative;gap:8px}.desktop-nav{display:none}.account-tools{width:100%;justify-content:space-between}.account-name{max-width:155px}.profile-grid{grid-template-columns:1fr}.profile-cover{min-height:175px;padding:16px;gap:13px}.profile-avatar{width:76px;height:76px;font-size:32px}.profile-cover-copy h1{font-size:26px}.album-create,.market-create{grid-template-columns:1fr}.market-create h3{grid-column:auto}.album-grid,.market-grid,.trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;padding:8px 6px max(8px,env(safe-area-inset-bottom));background:rgba(9,8,10,.96);border-top:1px solid #54252d;backdrop-filter:blur(16px)}.bottom-nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:#a99da1;font-size:9px;padding:5px 2px}.bottom-nav-item span{font-size:18px}.bottom-nav-item.active{color:#ff737c}.bottom-nav-item b{font-size:9px}.profile-stats strong{font-size:20px}.profile-mini-cards{grid-template-columns:repeat(4,1fr)}}
+
+
+.guild-create{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center;margin:16px 0}
+.guild-create h3{grid-column:1/-1;margin:0}
+.guild-create .field{margin:0}
+.guild-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.guild-card{display:flex;flex-direction:column;gap:8px}
+.guild-emblem{height:92px;border-radius:12px;display:grid;place-items:center;font-size:42px;color:#ff8790;background:radial-gradient(circle at 50% 20%,#79202d,#170e12 70%);border:1px solid #612a34}
+.guild-card h3{margin:2px 0}.guild-card .row{margin-top:auto;flex-wrap:wrap}
+.album-select{display:block;width:100%;text-align:left;color:var(--text);cursor:pointer}
+.album-select.selected{border-color:#e34c58;box-shadow:0 0 0 1px #e34c5844}
+.album-add{align-items:center;margin:10px 0}.album-add .field{margin:0;flex:1}
+.album-card-list{display:flex;flex-direction:column;gap:7px}
+.album-card-thumb{width:42px;height:48px;object-fit:cover;border:1px solid #6b3039;border-radius:6px;display:grid;place-items:center;color:#ed6670;flex:none}
+@media(max-width:850px){.guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.guild-create{grid-template-columns:1fr}.guild-create h3{grid-column:auto}.guild-grid{grid-template-columns:1fr}.album-add{align-items:stretch;flex-direction:column}}
