@@ -72,3 +72,40 @@
 .home-card-grid .omni-card{min-width:0}
 @media(min-width:520px){.omni-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}}
 @media(min-width:850px){.omni-card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}}
+
+
+/* Animated foil treatment for non-chromatic cards without artwork */
+.omni-card:not([data-rarity*="chromatique" i]) .omni-card-frame{
+  isolation:isolate;
+}
+.omni-card:not([data-rarity*="chromatique" i]) .omni-card-frame:before{
+  content:"";position:absolute;inset:-55%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 12%,#ff315b66 18%,#ffb34788 27%,#fff5b866 35%,#9b5cff77 46%,#31d7ff77 58%,transparent 72% 100%);
+  filter:blur(16px);opacity:.72;animation:omniFoilDrift 7s linear infinite;
+}
+.omni-card:not([data-rarity*="chromatique" i]) .omni-card-placeholder{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(125deg,#160d1c,#26102a,#111b31,#321321,#160d1c);
+  background-size:260% 260%;animation:omniAurora 8s ease-in-out infinite;
+}
+.omni-card:not([data-rarity*="chromatique" i]) .omni-card-placeholder:after{
+  content:"";position:absolute;inset:-40%;
+  background:linear-gradient(115deg,transparent 35%,#fff3 48%,#fff8 50%,#fff2 53%,transparent 66%);
+  transform:translateX(-70%) rotate(18deg);animation:omniShine 4.8s ease-in-out infinite;
+}
+.omni-card:not([data-rarity*="chromatique" i]) .omni-card-placeholder{z-index:1}
+.omni-card:not([data-rarity*="chromatique" i]) .omni-card-rarity{z-index:2}
+.omni-card .omni-card-placeholder.photo-required{
+  position:relative;z-index:1;background:#130b10;color:#ff9eaa;
+  font:900 9px "DM Mono";letter-spacing:.16em;text-align:center;padding:8px;
+  text-shadow:none;animation:none;
+}
+.omni-card .omni-card-placeholder.photo-required:after{content:none}
+@keyframes omniFoilDrift{to{transform:rotate(360deg)}}
+@keyframes omniAurora{0%,100%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%;filter:hue-rotate(55deg)}}
+@keyframes omniShine{0%,35%{transform:translateX(-75%) rotate(18deg)}75%,100%{transform:translateX(75%) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){
+ .omni-card:not([data-rarity*="chromatique" i]) .omni-card-frame:before,
+ .omni-card:not([data-rarity*="chromatique" i]) .omni-card-placeholder,
+ .omni-card:not([data-rarity*="chromatique" i]) .omni-card-placeholder:after{animation:none}
+}
