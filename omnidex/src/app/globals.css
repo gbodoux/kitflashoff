@@ -247,3 +247,58 @@
 .mobile-menu{display:none}
 @media(max-width:900px){.omni-sidebar{width:218px}.shell{margin-left:218px;width:calc(100% - 218px);padding-left:18px;padding-right:18px}.top{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
 @media(max-width:700px){.omni-sidebar{display:none}.shell{margin:0;width:100%;padding:12px 12px 88px}.top{margin:0 -12px;padding:10px 12px}.mobile-menu{display:block;position:relative;z-index:50;margin:8px 0 12px}.mobile-menu summary{list-style:none;border:1px solid #572630;border-radius:9px;padding:11px 14px;background:#1a1014;color:#fff;font-size:12px;font-weight:850;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu[open] .mobile-menu-list{display:grid}.mobile-menu-list{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:9px;margin-top:5px;border:1px solid #49232b;border-radius:10px;background:#100c0f;max-height:62vh;overflow:auto}.mobile-menu-list button{border:1px solid #302027;border-radius:7px;background:#1a1115;color:#e9dfe2;text-align:left;padding:10px;font-size:11px;font-weight:750}.mobile-menu-list button:active{background:#541b27}.account-tools{width:auto}.account-name{display:none}}
+
+
+/* OMNIDEX feature screens and catalogue */
+.catalog-screen,.feature-screen{max-width:1480px;margin:18px auto 0}
+.catalog-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:12px 0 22px}
+.catalog-heading h1,.feature-screen>h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.065em;margin:7px 0}
+.catalog-heading p{max-width:650px;margin:0}
+.catalog-count{border:1px solid #55313a;border-radius:999px;background:#1a1014;padding:9px 13px;color:#e7a4aa;font:11px "DM Mono";white-space:nowrap}
+.catalog-filters{display:grid;grid-template-columns:minmax(220px,2fr) minmax(150px,1fr) minmax(150px,1fr);gap:10px;padding:14px;border:1px solid #42242c;border-radius:15px;background:linear-gradient(120deg,#1c1115,#100d10);margin-bottom:13px}
+.catalog-filters .field{margin:0;min-width:0}
+.catalog-result-line{display:flex;align-items:center;justify-content:space-between;color:#aa9ba0;font:11px "DM Mono";padding:0 3px 12px}
+.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+.catalog-grid .omni-card{min-width:0}
+.catalog-grid .omni-card-frame{overflow:hidden;border-radius:11px;background:#110d10}
+.catalog-grid .omni-card-frame>img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.catalog-grid .omni-card-description{padding:10px 4px 3px}
+.catalog-grid .omni-card-description strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catalog-grid .omni-card-description>span{display:block;color:#a9949a;font-size:10px;margin-top:3px}
+.catalog-grid .omni-card-description p{font-size:10px;color:#b9aeb1;line-height:1.45;max-height:2.9em;overflow:hidden}
+.catalog-grid .omni-card-description a{font-size:10px;color:#ff8790;text-decoration:none}
+.feature-screen>p{max-width:700px}
+.feature-hero{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;padding:25px;border:1px solid #67303a;border-radius:18px;background:radial-gradient(circle at 8% 15%,#7d202d77,transparent 35%),linear-gradient(115deg,#291117,#100d10 72%);margin:24px 0}
+.feature-hero>div:first-child{display:flex;flex-direction:column;gap:4px}
+.feature-kicker,.feature-tile>span,.update-entry>span{font:10px "DM Mono";letter-spacing:.16em;color:#e9757e}
+.feature-hero strong{font-size:54px;line-height:1;letter-spacing:-.06em}
+.feature-hero>div:first-child>span:last-child,.feature-progress small{font-size:11px;color:#c0aeb3}
+.feature-progress .progress{height:12px;background:#2c1d23}
+.feature-progress .progress i{background:linear-gradient(90deg,#d73546,#ff8a72);box-shadow:0 0 16px #f0444f88}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.feature-tile{min-height:180px;position:relative;overflow:hidden;background:linear-gradient(145deg,#241519,#100e11)}
+.feature-tile:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #8e3b46;border-radius:50%;right:-65px;bottom:-75px;box-shadow:0 0 0 12px #8e3b4612,0 0 0 26px #8e3b460a}
+.feature-tile>span{font-size:19px;color:#ff818a}
+.feature-tile h3{margin:15px 0 7px}
+.feature-tile p{font-size:12px}
+.feature-tile small{font:10px "DM Mono";color:#c57c84}
+.fusion-panel,.referral-panel,.ranking-empty{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px;margin-top:20px;background:radial-gradient(circle at 50% 20%,#581b29,#171014 60%,#0d0b0e)}
+.fusion-symbol,.referral-icon,.ranking-crown{font-size:58px;color:#ff7581;text-shadow:0 0 24px #e63c5488}
+.fusion-panel p,.referral-panel p,.ranking-empty p{max-width:500px}
+.season-pass-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 30px;margin:22px 0;border:1px solid #6b3540;border-radius:20px;background:radial-gradient(circle at 80% 10%,#a13c4977,transparent 34%),linear-gradient(110deg,#3b141e,#111014 70%);overflow:hidden}
+.season-pass-banner>div:first-child>span{font:10px "DM Mono";letter-spacing:.2em;color:#ff929a}
+.season-pass-banner h2{font-size:clamp(24px,4vw,40px);margin:9px 0;letter-spacing:-.05em}
+.season-pass-banner p{color:#c5adb3;font-size:12px}
+.season-pass-emblem{width:110px;height:110px;display:grid;place-items:center;border:2px solid #e8b56e;border-radius:50%;font:900 48px "DM Mono";color:#ffdc9c;box-shadow:0 0 0 8px #dca35b18,0 0 42px #e4a95c55;flex:none}
+.update-timeline{display:grid;gap:0;margin:24px 0 0 8px;border-left:1px solid #63313a}
+.update-entry{position:relative;padding:0 0 28px 24px}
+.update-entry:before{content:"";position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:#f05a66;box-shadow:0 0 12px #f05a66}
+.update-entry h3{margin:7px 0}
+.update-entry p{max-width:720px;font-size:13px}
+.settings-list{display:grid;gap:10px;margin-top:20px;max-width:850px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.settings-row>div{display:flex;flex-direction:column;gap:5px}
+.settings-row .muted{font-size:11px}
+.ranking-empty{border:1px solid #42232b;border-radius:18px}
+@media(max-width:850px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-filters{grid-template-columns:1fr 1fr}.catalog-filters .field:first-child{grid-column:1/-1}}
+@media(max-width:600px){.catalog-heading{align-items:flex-start;flex-direction:column}.catalog-filters{grid-template-columns:1fr}.catalog-filters .field:first-child{grid-column:auto}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-grid{grid-template-columns:1fr}.feature-hero{grid-template-columns:1fr}.season-pass-banner{padding:20px}.season-pass-emblem{width:75px;height:75px;font-size:32px}.settings-row{align-items:flex-start;flex-direction:column}.catalog-count{white-space:normal}}
