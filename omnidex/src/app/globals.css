@@ -194,3 +194,38 @@
 .album-card-thumb{width:42px;height:48px;object-fit:cover;border:1px solid #6b3039;border-radius:6px;display:grid;place-items:center;color:#ed6670;flex:none}
 @media(max-width:850px){.guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.guild-create{grid-template-columns:1fr}.guild-create h3{grid-column:auto}.guild-grid{grid-template-columns:1fr}.album-add{align-items:stretch;flex-direction:column}}
+
+
+/* OMNIDEX rarity frames — animated rarity-specific energy */
+.omni-card{position:relative;transition:transform .28s ease,filter .28s ease}
+.omni-card:hover{transform:translateY(-4px);filter:brightness(1.08)}
+.omni-card-frame{--frame-a: #a7a7ad;--frame-b:#55565d;position:relative;isolation:isolate;border:2px solid var(--rarity);box-shadow:0 0 8px color-mix(in srgb,var(--rarity),transparent 65%),inset 0 0 12px #0009}
+.omni-card-frame>img{position:relative;z-index:1}
+.omni-card-frame:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;padding:2px;border-radius:4px;background:conic-gradient(from var(--omni-angle,0deg),transparent 0 12%,var(--frame-a) 22%,var(--frame-b) 34%,transparent 47% 62%,var(--frame-a) 78%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:omniFrameOrbit 5s linear infinite;opacity:.9}
+.omni-card-rarity{z-index:4}
+.omni-card[data-rarity="common" i],.omni-card[data-rarity="commune" i]{--rarity:#c6c8d0;--rarity-soft:#34343b}
+.omni-card[data-rarity="uncommon" i],.omni-card[data-rarity*="peu commune" i]{--rarity:#54e68a;--rarity-soft:#123923}
+.omni-card[data-rarity="rare" i]{--rarity:#42a5ff;--rarity-soft:#102b50}
+.omni-card[data-rarity="epic" i],.omni-card[data-rarity*="épique" i],.omni-card[data-rarity*="epique" i]{--rarity:#bd83ff;--rarity-soft:#2b174d}
+.omni-card[data-rarity="legendary" i],.omni-card[data-rarity*="légendaire" i],.omni-card[data-rarity*="legendaire" i]{--rarity:#ffd15c;--rarity-soft:#51360b}
+.omni-card[data-rarity="exceptional" i],.omni-card[data-rarity*="exceptionnelle" i]{--rarity:#42f0ed;--rarity-soft:#103d43}
+.omni-card[data-rarity="chromatic" i],.omni-card[data-rarity*="chromatique" i]{--rarity:#ff83ef;--rarity-soft:#30123e}
+.omni-card[data-rarity="omniscient" i],.omni-card[data-rarity*="omniscient" i]{--rarity:#ff394f;--rarity-soft:#4b0715}
+.omni-card[data-rarity="common" i] .omni-card-frame:after,.omni-card[data-rarity="commune" i] .omni-card-frame:after{--frame-a:#f4f5ff;--frame-b:#858b9a;animation-duration:7s}
+.omni-card[data-rarity="uncommon" i] .omni-card-frame:after,.omni-card[data-rarity*="peu commune" i] .omni-card-frame:after{--frame-a:#8dffad;--frame-b:#14a84d;animation:omniGreenFlow 3.2s ease-in-out infinite}
+.omni-card[data-rarity="rare" i] .omni-card-frame:after{--frame-a:#a5eaff;--frame-b:#147bff;animation:omniBluePulse 2.2s ease-in-out infinite}
+.omni-card[data-rarity="epic" i] .omni-card-frame:after,.omni-card[data-rarity*="épique" i] .omni-card-frame:after,.omni-card[data-rarity*="epique" i] .omni-card-frame:after{--frame-a:#f0c1ff;--frame-b:#8a31ff;animation-duration:3.4s}
+.omni-card[data-rarity="legendary" i] .omni-card-frame:after,.omni-card[data-rarity*="légendaire" i] .omni-card-frame:after,.omni-card[data-rarity*="legendaire" i] .omni-card-frame:after{--frame-a:#fff1a6;--frame-b:#d48a16;animation:omniGoldShimmer 2.8s ease-in-out infinite}
+.omni-card[data-rarity="exceptional" i] .omni-card-frame:after,.omni-card[data-rarity*="exceptionnelle" i] .omni-card-frame:after{--frame-a:#c4ffff;--frame-b:#00aeb9;animation:omniCyanWave 2.6s ease-in-out infinite}
+.omni-card[data-rarity="chromatic" i] .omni-card-frame:after,.omni-card[data-rarity*="chromatique" i] .omni-card-frame:after{padding:3px;background:conic-gradient(from var(--omni-angle,0deg),#ff315b,#ffad33,#f8ff65,#43ff9a,#40d9ff,#8b5cff,#ff4ad8,#ff315b);animation:omniRainbowSpin 2.3s linear infinite;opacity:1}
+.omni-card[data-rarity="omniscient" i] .omni-card-frame:after,.omni-card[data-rarity*="omniscient" i] .omni-card-frame:after{padding:3px;background:conic-gradient(from var(--omni-angle,0deg),#ff263f,#21030a,#ff6a32,#080609,#ff263f);animation:omniDarkPulse 1.8s ease-in-out infinite;opacity:1}
+.omni-card[data-rarity="chromatic" i],.omni-card[data-rarity*="chromatique" i]{box-shadow:0 0 10px #f34be966,0 0 24px #7c42ff44}
+.omni-card[data-rarity="omniscient" i],.omni-card[data-rarity*="omniscient" i]{box-shadow:0 0 12px #ff263f88,0 0 28px #8e071b66}
+@keyframes omniFrameOrbit{to{--omni-angle:360deg;transform:rotate(360deg)}}
+@keyframes omniGreenFlow{0%,100%{filter:brightness(.85);opacity:.7}50%{filter:brightness(1.55);opacity:1}}
+@keyframes omniBluePulse{0%,100%{filter:drop-shadow(0 0 2px #38aaff);opacity:.72}50%{filter:drop-shadow(0 0 9px #38aaff);opacity:1}}
+@keyframes omniGoldShimmer{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.65) drop-shadow(0 0 5px #ffd15c)}}
+@keyframes omniCyanWave{0%,100%{filter:hue-rotate(0deg) brightness(.9)}50%{filter:hue-rotate(22deg) brightness(1.55)}}
+@keyframes omniRainbowSpin{to{transform:rotate(360deg)}}
+@keyframes omniDarkPulse{0%,100%{filter:brightness(.8) drop-shadow(0 0 2px #ff1d38)}50%{filter:brightness(1.6) drop-shadow(0 0 10px #ff1d38)}}
+@media(prefers-reduced-motion:reduce){.omni-card,.omni-card-frame:after{animation:none!important;transition:none!important}}
