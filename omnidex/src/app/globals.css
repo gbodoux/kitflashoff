@@ -342,3 +342,18 @@
 .leaderboard-player small{font:9px "DM Mono";color:#a88b93;text-transform:uppercase;letter-spacing:.08em}
 .leaderboard-row>b{font:800 12px "DM Mono";color:#f2c978;white-space:nowrap}
 @media(max-width:500px){.leaderboard-row{gap:8px;padding:9px}.leaderboard-row>b{font-size:10px}.leaderboard-row>img,.leaderboard-avatar{width:32px;height:32px}}
+
+.weekly-quest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:22px}
+.weekly-quest{padding:15px 16px;border:1px solid #402832;border-radius:12px;background:linear-gradient(140deg,#21151a,#100e11);min-width:0}
+.weekly-quest.is-complete{border-color:#477b59;background:linear-gradient(140deg,#14251b,#100e11)}
+.weekly-quest-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.weekly-quest-top>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.weekly-quest-top strong{font-size:13px;color:#fff}
+.weekly-quest-top span{font-size:11px;color:#b9a7ae;line-height:1.45}
+.weekly-quest-top>b{font:800 12px "DM Mono";color:#f2c978;white-space:nowrap}
+.weekly-quest .progress{height:7px;background:#30232a;margin:13px 0 8px}
+.weekly-quest .progress i{background:linear-gradient(90deg,#d73546,#ff8a72)}
+.weekly-quest.is-complete .progress i{background:linear-gradient(90deg,#3b9c68,#91d7a1)}
+.weekly-quest>small{font:10px "DM Mono";color:#c8a9b0}
+.weekly-quest.is-complete>small{color:#8ed5a1}
+@media(max-width:680px){.weekly-quest-list{grid-template-columns:1fr}}
