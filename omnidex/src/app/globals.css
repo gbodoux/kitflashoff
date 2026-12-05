@@ -404,3 +404,11 @@
 .pack-complete strong{font:900 12px "DM Mono";letter-spacing:.14em;color:#ffe1a0}
 .pack-complete span{font-size:12px;color:#d9c6a5}
 @media(max-width:560px){.pack-reveal-actions{display:grid;grid-template-columns:1fr}.pack-reveal-actions .btn{width:100%}.pack-complete{align-items:flex-start;flex-direction:column}}
+
+
+.pack-reveal-card.is-sealed[role="button"]{outline:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.pack-reveal-card.is-sealed[role="button"]:hover,.pack-reveal-card.is-sealed[role="button"]:focus-visible{transform:translateY(-5px) scale(1.015);border-color:#ffb4bc!important;box-shadow:0 0 0 2px #ffb4bc22,0 12px 30px #d7354644,inset 0 0 30px #d7354622}
+.pack-reveal-card.pack-guaranteed.is-sealed{border-color:#987344!important;background:radial-gradient(ellipse at 50% 20%,#493019,#130d12 72%)!important}
+.pack-reveal-card.pack-guaranteed.is-sealed:after{color:#ffe5a0;text-shadow:0 0 22px #ffc45d}
+.pack-reveal-card.pack-guaranteed.is-revealed{box-shadow:0 0 28px #e6b95d66,0 12px 30px #000b;border-color:#ffe5a0!important}
+@media(prefers-reduced-motion:reduce){.pack-reveal-card.is-sealed[role="button"]{transition:none}}
