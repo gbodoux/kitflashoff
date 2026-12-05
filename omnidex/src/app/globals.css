@@ -229,3 +229,21 @@
 @keyframes omniRainbowSpin{to{transform:rotate(360deg)}}
 @keyframes omniDarkPulse{0%,100%{filter:brightness(.8) drop-shadow(0 0 2px #ff1d38)}50%{filter:brightness(1.6) drop-shadow(0 0 10px #ff1d38)}}
 @media(prefers-reduced-motion:reduce){.omni-card,.omni-card-frame:after{animation:none!important;transition:none!important}}
+
+
+/* OMNIDEX navigation system — custom sidebar inspired by collectible game hubs */
+.omni-sidebar{position:fixed;z-index:35;left:0;top:0;bottom:0;width:246px;padding:22px 14px 18px;background:linear-gradient(180deg,#100b0e 0%,#0b090b 100%);border-right:1px solid #45232a;display:flex;flex-direction:column;box-shadow:14px 0 42px #0005}
+.sidebar-brand{font:1000 25px/1 "DM Mono",monospace;letter-spacing:-.08em;color:#fff;padding:4px 12px 22px;border-bottom:1px solid #342027}
+.sidebar-brand span{color:#ef3945}.sidebar-brand small{display:block;margin-top:8px;color:#987c82;font:700 8px "DM Mono";letter-spacing:.2em}
+.sidebar-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#512832 transparent;padding:8px 0 22px}
+.sidebar-group{padding:10px 0 12px;border-bottom:1px solid #291b20}
+.sidebar-group>small{display:block;padding:5px 12px 9px;color:#8e737a;font:800 9px "DM Mono";letter-spacing:.18em}
+.sidebar-link{width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px;margin:2px 0;border:1px solid transparent;border-radius:8px;background:transparent;color:#c9bdc1;text-align:left;text-decoration:none;font-size:12px;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.sidebar-link>span{width:18px;text-align:center;color:#e65a66;font-size:15px;flex:none}
+.sidebar-link:hover,.sidebar-link.active{background:linear-gradient(90deg,#42141e,#241015);border-color:#6b2b36;color:#fff;box-shadow:inset 3px 0 #f04450}
+.sidebar-link.external{color:#bcaeb2}
+.shell{margin-left:246px;max-width:none;width:calc(100% - 246px);padding:18px 26px 40px}
+.top{margin:0 -26px;padding:13px 26px}
+.mobile-menu{display:none}
+@media(max-width:900px){.omni-sidebar{width:218px}.shell{margin-left:218px;width:calc(100% - 218px);padding-left:18px;padding-right:18px}.top{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
+@media(max-width:700px){.omni-sidebar{display:none}.shell{margin:0;width:100%;padding:12px 12px 88px}.top{margin:0 -12px;padding:10px 12px}.mobile-menu{display:block;position:relative;z-index:50;margin:8px 0 12px}.mobile-menu summary{list-style:none;border:1px solid #572630;border-radius:9px;padding:11px 14px;background:#1a1014;color:#fff;font-size:12px;font-weight:850;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu[open] .mobile-menu-list{display:grid}.mobile-menu-list{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:9px;margin-top:5px;border:1px solid #49232b;border-radius:10px;background:#100c0f;max-height:62vh;overflow:auto}.mobile-menu-list button{border:1px solid #302027;border-radius:7px;background:#1a1115;color:#e9dfe2;text-align:left;padding:10px;font-size:11px;font-weight:750}.mobile-menu-list button:active{background:#541b27}.account-tools{width:auto}.account-name{display:none}}
