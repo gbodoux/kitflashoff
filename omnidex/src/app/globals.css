@@ -491,3 +491,50 @@
 .omni-card[data-rarity="Chromatique Légendaire"] .omni-card-tags span,
 .omni-card[data-rarity="Chromatique Mythique"] .omni-card-tags span{border-color:#8deeff;background:#081923e8}
 @media(max-width:560px){.omni-card-header{min-height:38px}.omni-card-description{min-height:105px}}
+
+
+/* Rarity finish pass — distinct materials, engraved borders and controlled foil */
+.omni-card{position:relative;isolation:isolate;border-width:1px;border-radius:12px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.omni-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #000b,0 0 18px color-mix(in srgb,var(--rarity),transparent 72%)}
+.omni-card-header{padding:8px 8px 6px;text-align:center;font-size:clamp(9px,1.8vw,12px);font-weight:900;line-height:1.2;letter-spacing:.025em;color:#f8f4f3;min-height:31px;display:grid;place-items:center;background:linear-gradient(180deg,#ffffff08,transparent);border-bottom:1px solid color-mix(in srgb,var(--rarity),transparent 68%)}
+.omni-card-frame{isolation:isolate;border-width:2px;box-shadow:inset 0 0 0 1px #ffffff18,0 3px 12px #0008}
+.omni-card-frame img{position:relative;z-index:1}
+.omni-card-frame:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.34;background:repeating-linear-gradient(0deg,#fff0 0 3px,#ffffff0a 4px,#00000008 5px),linear-gradient(135deg,#fff2,transparent 28% 72%,#0004)}
+.omni-card-rarity{z-index:3;backdrop-filter:blur(5px);box-shadow:0 2px 8px #0008;letter-spacing:.11em}
+.omni-card-description{gap:5px}
+.omni-card-description p{order:3}
+.omni-card-tags{display:flex;justify-content:center;order:4}
+.omni-card-tags span{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#c9c0c2;border:1px solid #ffffff20;border-radius:99px;padding:3px 7px;background:#08080b80}
+.omni-card[data-rarity="Commune"]{--rarity:#c4c6cb;--rarity-soft:#3c4148;background:linear-gradient(145deg,#272a30,#0c0d11);border-color:#9ea3aa;box-shadow:inset 0 0 0 1px #ffffff16,0 5px 16px #0008}
+.omni-card[data-rarity="Commune"] .omni-card-frame{background:linear-gradient(145deg,#d9dde2,#555b64 42%,#181b21);border-color:#c5c9d0}
+.omni-card[data-rarity="Peu commune"]{--rarity:#78df9a;--rarity-soft:#174c31;background:linear-gradient(145deg,#10291d,#080d0a);border-color:#54b979}
+.omni-card[data-rarity="Peu commune"] .omni-card-frame{background:linear-gradient(145deg,#b6f4c8,#28794b 38%,#0c2418);border-color:#78df9a}
+.omni-card[data-rarity="Rare"]{--rarity:#7dc4ff;--rarity-soft:#153e68;background:linear-gradient(145deg,#10243b,#080d16);border-color:#4b9de0}
+.omni-card[data-rarity="Rare"] .omni-card-frame{background:linear-gradient(145deg,#d5efff,#347ab9 38%,#102b4b);border-color:#8acbff}
+.omni-card[data-rarity="Épique"]{--rarity:#c49aff;--rarity-soft:#39205f;background:linear-gradient(145deg,#24143d,#0d0915);border-color:#9567d5}
+.omni-card[data-rarity="Épique"] .omni-card-frame{background:linear-gradient(145deg,#ead8ff,#7042a7 38%,#24133f);border-color:#c49aff}
+.omni-card[data-rarity="Exceptionnelle"]{--rarity:#ff9b67;--rarity-soft:#592411;background:linear-gradient(145deg,#3b1a10,#0d0908);border-color:#e66c3b;box-shadow:inset 0 0 0 1px #ffcf9b18,0 0 13px #e66c3b20}
+.omni-card[data-rarity="Exceptionnelle"] .omni-card-frame{background:linear-gradient(145deg,#ffe0b0,#b95029 38%,#40180f);border-color:#ff9b67}
+.omni-card[data-rarity="Légendaire"]{--rarity:#ffdb78;--rarity-soft:#674315;background:linear-gradient(145deg,#3c2a0d,#100d08);border-color:#d7a93e;box-shadow:inset 0 0 0 1px #fff0b52b,0 0 16px #e2b54b28}
+.omni-card[data-rarity="Légendaire"] .omni-card-frame{background:linear-gradient(145deg,#fff3bd,#d19a35 36%,#53340c);border-color:#ffe08a;box-shadow:inset 0 0 0 1px #fff8,0 0 14px #f4c65a55}
+.omni-card[data-rarity="Mythique"]{--rarity:#f0a2ff;--rarity-soft:#4c1d66;background:linear-gradient(145deg,#30113c,#0d0814);border-color:#bd69d6;box-shadow:inset 0 0 0 1px #f4baff22,0 0 17px #b85bd533}
+.omni-card[data-rarity="Mythique"] .omni-card-frame{background:linear-gradient(145deg,#ffe0ff,#a34bc0 35%,#35104a);border-color:#f0a2ff;box-shadow:inset 0 0 0 1px #fff8,0 0 16px #d77df477}
+.omni-card[data-rarity="Chromatique"]{--rarity:#f5b5ff;--rarity-soft:#3b2550;background:linear-gradient(135deg,#281b37,#11152b 48%,#351629);border-color:#e0a6ff}
+.omni-card[data-rarity="Chromatique"] .omni-card-frame{border-color:#f1c2ff;background:conic-gradient(from 25deg,#f5b5ff,#7ee7ff,#a9f5b2,#ffe18a,#ff9ad5,#f5b5ff);padding:4px}
+.omni-card[data-rarity="Chromatique"] .omni-card-frame:after{opacity:.42;background:linear-gradient(115deg,transparent 18%,#fff8 31%,transparent 44% 58%,#ffffff30 70%,transparent 82%),repeating-linear-gradient(135deg,#fff0 0 5px,#ffffff18 6px,#fff0 8px)}
+.omni-card[data-rarity="Chromatique Légendaire"]{--rarity:#ffe39a;--rarity-soft:#5d3c25;background:linear-gradient(145deg,#392318,#16101d 48%,#42202f);border-color:#f0c879;box-shadow:0 0 18px #f0c87936,inset 0 0 0 1px #fff2}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-frame{border-color:#ffe5a8;background:conic-gradient(from 15deg,#fff1b8,#e8a34e,#f9d6ff,#9eeaff,#fff1b8);padding:4px}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-frame:after{opacity:.52;background:linear-gradient(115deg,transparent 12%,#fff9 27%,transparent 39% 57%,#ffe4a755 68%,transparent 82%),repeating-linear-gradient(45deg,#fff0 0 6px,#fff2 7px,#fff0 9px)}
+.omni-card[data-rarity="Chromatique Mythique"]{--rarity:#f5c2ff;--rarity-soft:#52215e;background:linear-gradient(145deg,#36103e,#11101d 48%,#24164b);border-color:#e5a5ff;box-shadow:0 0 22px #cf76ff55,inset 0 0 0 1px #fff3}
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-frame{border-color:#ffd0ff;background:conic-gradient(from 15deg,#ffd0ff,#9c75ff,#79eaff,#b5ffcf,#ffe18a,#ff9bcf,#ffd0ff);padding:4px}
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-frame:after{opacity:.62;background:linear-gradient(115deg,transparent 8%,#fff 24%,transparent 37% 52%,#ffffff66 64%,transparent 78%),repeating-linear-gradient(135deg,#fff0 0 4px,#ffffff22 5px,#fff0 7px)}
+.omni-card[data-rarity="OMNISCIENT"]{--rarity:#fff0bd;--rarity-soft:#6b4a1a;background:linear-gradient(145deg,#4a111b,#170b12 48%,#30200b);border:2px solid #f4d17c;box-shadow:0 0 26px #e8bf5d66,inset 0 0 0 1px #fff5}
+.omni-card[data-rarity="OMNISCIENT"] .omni-card-header{color:#fff1c4;letter-spacing:.16em;background:linear-gradient(90deg,#6e1d24,#21100e,#76521c)}
+.omni-card[data-rarity="OMNISCIENT"] .omni-card-frame{border:3px double #ffe5a0;background:linear-gradient(145deg,#fff0b8,#9a6b27 35%,#3a101a);box-shadow:inset 0 0 0 1px #fff8,0 0 20px #f4d17c77}
+.omni-card[data-rarity="OMNISCIENT"] .omni-card-rarity{background:linear-gradient(90deg,#4a111b,#20100d,#68491c);color:#fff0bd;border-color:#ffe8a6;text-shadow:0 0 8px #ffd76b}
+.omni-card[data-rarity^="Chromatique"] .omni-card-frame:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(125deg,transparent 20%,#fff6 35%,transparent 49% 66%,#ffffff24 78%,transparent 90%);background-size:220% 220%;animation:omniChromaticSweep 4.5s ease-in-out infinite}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-frame:before{animation-duration:3.6s}
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-frame:before{animation-duration:2.8s}
+@keyframes omniChromaticSweep{0%,100%{background-position:120% 0}50%{background-position:-20% 100%}}
+@media(hover:hover){.omni-card[data-rarity^="Chromatique"]:hover .omni-card-frame,.omni-card[data-rarity="OMNISCIENT"]:hover .omni-card-frame{filter:saturate(1.25) brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){.omni-card,.omni-card[data-rarity^="Chromatique"] .omni-card-frame:before{animation:none;transition:none}}
