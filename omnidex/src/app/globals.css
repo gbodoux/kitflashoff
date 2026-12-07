@@ -464,3 +464,30 @@
 .omni-card:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 0 0 1px #fff4 inset,0 14px 32px #000b,0 0 28px var(--card-glow)}
 @keyframes rareFoilGlide{0%,100%{background-position:180% 0;opacity:.25}50%{background-position:-80% 100%;opacity:.85}}
 @media(prefers-reduced-motion:reduce){.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-frame:before,.omni-card[data-rarity="Chromatique Mythique"] .omni-card-frame:before{animation:none!important}}
+
+
+/* Reference-matched card finish: rounded collector frame, metallic header,
+   image-first layout, engraved rarity divider and compact category chips. */
+.omni-card{border-radius:14px;border-width:2px;box-shadow:0 7px 22px #000a,0 0 15px var(--card-glow)}
+.omni-card:before{opacity:.12;background:repeating-linear-gradient(135deg,transparent 0 13px,#fff2 13px 14px,transparent 14px 26px)}
+.omni-card-header{min-height:43px;padding:10px 8px;letter-spacing:.055em;text-shadow:0 1px 5px #0009}
+.omni-card-frame{aspect-ratio:1/1.03}
+.omni-card-description{min-height:110px;padding:10px 10px 11px;gap:7px}
+.omni-card-description>p{color:#e8ddd3}
+.omni-card-tags span{border-radius:6px;padding:3px 8px;background:#100d12e8;letter-spacing:.08em}
+.omni-card[data-rarity="Mythique"]{--card-accent:#f5d98d;--card-glow:rgba(238,201,112,.48);border-color:#e9cf87;background:linear-gradient(155deg,#55402a,#171018 70%);box-shadow:0 0 0 1px #fff3 inset,0 0 0 2px #b58b4b55,0 0 24px #e8c77d66}
+.omni-card[data-rarity="Mythique"] .omni-card-header{color:#fff7e6;background:linear-gradient(100deg,#19151b,#392a24 48%,#17131a);border-bottom:1px solid #e8ca83}
+.omni-card[data-rarity="Mythique"] .omni-card-description{background:linear-gradient(180deg,#493522,#171018 92%)}
+.omni-card[data-rarity="Chromatique Légendaire"],
+.omni-card[data-rarity="Chromatique Mythique"]{border-radius:3px;box-shadow:0 0 0 1px #fff8 inset,0 0 18px #65eaff77,0 0 34px #5bdcff44}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-header,
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-header{position:relative;overflow:hidden;background:linear-gradient(100deg,#173b55,#397e9d 48%,#183b59);border-bottom:1px solid #9af4ff;color:#f4feff}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-header:after,
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-header:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(45deg,transparent 0 9px,#d8fbff55 9px 10px,transparent 10px 18px),repeating-linear-gradient(-45deg,transparent 0 9px,#d8fbff33 9px 10px,transparent 10px 18px)}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-description{background:linear-gradient(180deg,#21485a,#10151c 95%)}
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-description{background:linear-gradient(180deg,#263c64,#11101d 95%)}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-rarity,
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-rarity{color:#e8fcff;text-shadow:0 0 8px #fff,0 0 17px #68eaff,0 0 28px #8a9fff}
+.omni-card[data-rarity="Chromatique Légendaire"] .omni-card-tags span,
+.omni-card[data-rarity="Chromatique Mythique"] .omni-card-tags span{border-color:#8deeff;background:#081923e8}
+@media(max-width:560px){.omni-card-header{min-height:38px}.omni-card-description{min-height:105px}}
